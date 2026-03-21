@@ -1,8 +1,7 @@
-import { useState, useEffect, useMemo } from "react";
+import { useState, useEffect, } from "react";
 import { useNavigate } from "react-router-dom";
 import L from "leaflet";
 import api from "../api/axios";
-import MapComponent from "./MapComponent";
 import BASE_URL from "../api";
 
 

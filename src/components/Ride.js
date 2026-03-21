@@ -66,7 +66,7 @@ const Ride = () => {
 
   const [activeInput, setActiveInput] = useState(null); // 'pickup', 'drop', or stop id
   const [results, setResults] = useState([]);
-  const [loading, setLoading] = useState(false);
+
 
   /* 🔍 SEARCH HANDLER */
   const handleSearch = async (val, type, stopId = null) => {
