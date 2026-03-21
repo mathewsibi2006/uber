@@ -11,6 +11,7 @@ import Drive from "./components/Drive";
 import Business from "./components/Business";
 import About from "./components/About";
 import Help from "./components/Help";
+import BookingStatus from "./components/BookingStatus";
 
 /* Auth Pages */
 import Login from "./components/Login";
@@ -23,6 +24,7 @@ import User from "./components/User";
 /* Trips */
 import UserTrips from "./components/UserTrips";
 import DriverTrips from "./components/DriverTrips";
+import Profile from "./components/Profile";
 
 /* Driver Docs */
 import DriverDocuments from "./components/DriverDocuments";
@@ -32,11 +34,20 @@ import AdminVerifyDocs from "./components/AdminVerifyDocs";
 import AdminRoute from "./components/AdminRoute";
 
 function App() {
+
   // 🔔 Ask notification permission once
   useEffect(() => {
     if ("Notification" in window) {
       Notification.requestPermission();
     }
+  }, []);
+
+  // 🔥 TEST BACKEND CONNECTION (VERY IMPORTANT)
+  useEffect(() => {
+    fetch("https://ridex-backend-wra2.onrender.com/api/test-route")
+      .then(res => res.json())
+      .then(data => console.log("✅ Backend Connected:", data))
+      .catch(err => console.error("❌ Backend Error:", err));
   }, []);
 
   return (
@@ -51,6 +62,7 @@ function App() {
         <Route path="/business" element={<Business />} />
         <Route path="/about" element={<About />} />
         <Route path="/help" element={<Help />} />
+        <Route path="/booking-status" element={<BookingStatus />} />
 
         {/* -------- AUTH -------- */}
         <Route path="/login" element={<Login />} />
@@ -59,6 +71,7 @@ function App() {
         {/* -------- USER -------- */}
         <Route path="/user" element={<User />} />
         <Route path="/user/trips" element={<UserTrips />} />
+        <Route path="/user/profile" element={<Profile />} />
 
         {/* -------- DRIVER -------- */}
         <Route path="/driver/trips" element={<DriverTrips />} />

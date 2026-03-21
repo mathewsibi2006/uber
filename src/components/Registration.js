@@ -1,71 +1,53 @@
-import React from "react";
+import { useState } from "react";
+import { useNavigate } from "react-router-dom";
+import api from "../api/axios";
 
 const Registration = () => {
+  const navigate = useNavigate();
+
+  const [form, setForm] = useState({
+    first: "",
+    last: "",
+    email: "",
+    phone: "",
+    password: "",
+    confirm: ""
+  });
+
+  const handleChange = (e) =>
+    setForm({ ...form, [e.target.name]: e.target.value });
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+
+    if (form.password !== form.confirm) {
+      alert("Passwords do not match");
+      return;
+    }
+
+    try {
+      await api.post("/auth/register", form);
+      alert("Registered Successfully!");
+      navigate("/login");
+    } catch (err) {
+      console.error(err);
+      alert(err.response?.data?.msg || "Registration Failed");
+    }
+  };
+
   return (
-    <div className="container mt-4" style={{ maxWidth: "500px" }}>
-      <h3 className="mb-4 text-center">Create Account</h3>
+    <div className="container mt-5" style={{ maxWidth: 500 }}>
+      <h3>Create Account</h3>
 
-      <form>
-        {/* First Name / Last Name */}
-        <div className="row mb-3">
-          <div className="col">
-            <label className="form-label">First Name</label>
-            <input
-              type="text"
-              className="form-control"
-              placeholder="John"
-              required
-            />
-          </div>
+      <form onSubmit={handleSubmit}>
+        <input name="first" value={form.first} placeholder="First Name" className="form-control mb-2" onChange={handleChange} />
+        <input name="last" value={form.last} placeholder="Last Name" className="form-control mb-2" onChange={handleChange} />
+        <input name="email" value={form.email} placeholder="Email" className="form-control mb-2" onChange={handleChange} />
+        <input name="phone" value={form.phone} placeholder="Phone" className="form-control mb-2" onChange={handleChange} />
+        <input type="password" name="password" value={form.password} placeholder="Password" className="form-control mb-2" onChange={handleChange} />
+        <input type="password" name="confirm" value={form.confirm} placeholder="Confirm Password" className="form-control mb-3" onChange={handleChange} />
 
-          <div className="col">
-            <label className="form-label">Last Name</label>
-            <input
-              type="text"
-              className="form-control"
-              placeholder="Doe"
-              required
-            />
-          </div>
-        </div>
-
-        {/* Email */}
-        <div className="mb-3">
-          <label className="form-label">Email</label>
-          <input
-            type="email"
-            className="form-control"
-            placeholder="email@example.com"
-            required
-          />
-        </div>
-
-        {/* Phone */}
-        <div className="mb-3">
-          <label className="form-label">Phone Number</label>
-          <input
-            type="tel"
-            className="form-control"
-            placeholder="9876543210"
-            required
-          />
-        </div>
-
-        {/* Password */}
-        <div className="mb-3">
-          <label className="form-label">Password</label>
-          <input type="password" className="form-control" required />
-        </div>
-
-        {/* Confirm Password */}
-        <div className="mb-3">
-          <label className="form-label">Confirm Password</label>
-          <input type="password" className="form-control" required />
-        </div>
-
-        <button type="submit" className="btn btn-success w-100">
-          Register
-        </button>
+        <button className="btn btn-success w-100">Register</button>
       </form>
     </div>
   );

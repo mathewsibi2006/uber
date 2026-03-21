@@ -48,20 +48,58 @@ const styles = {
   navbar: {
     display: "flex",
     justifyContent: "space-between",
-    padding: "16px 40px",
-    backgroundColor: "black"
+    alignItems: "center",
+    padding: "16px 60px",
+    backgroundColor: "black",
+    position: "sticky",
+    top: 0,
+    zIndex: 1000
   },
-  left: { display: "flex", gap: "20px", alignItems: "center" },
-  right: { display: "flex", gap: "12px", alignItems: "center" },
-  logo: { color: "white", fontSize: "24px", fontWeight: "700", textDecoration: "none" },
-  link: { color: "white", textDecoration: "none" },
-  help: { color: "white", textDecoration: "none" },
+  left: { display: "flex", gap: "32px", alignItems: "center" },
+  right: { display: "flex", gap: "20px", alignItems: "center" },
+  logo: {
+    color: "white",
+    fontSize: "28px",
+    fontWeight: "700",
+    textDecoration: "none",
+    letterSpacing: "-1px"
+  },
+  link: {
+    color: "#e2e2e2",
+    textDecoration: "none",
+    fontSize: "15px",
+    fontWeight: "500",
+    transition: "color 0.2s"
+  },
+  help: { color: "white", textDecoration: "none", fontSize: "15px" },
   admin: { color: "#00ffcc", fontWeight: "600", textDecoration: "none" },
   business: { color: "#ffd700", fontWeight: "600", textDecoration: "none" },
   user: { color: "#90cdf4", fontWeight: "600", textDecoration: "none" },
-  loginBtn: { border: "1px solid white", background: "transparent", color: "white", padding: "6px 14px" },
-  signupBtn: { background: "white", border: "none", padding: "6px 14px", fontWeight: "600" },
-  logoutBtn: { background: "red", color: "white", border: "none", padding: "6px 14px" }
+  loginBtn: {
+    border: "none",
+    background: "transparent",
+    color: "white",
+    padding: "8px 16px",
+    fontSize: "15px",
+    fontWeight: "500"
+  },
+  signupBtn: {
+    background: "white",
+    color: "black",
+    border: "none",
+    padding: "8px 20px",
+    borderRadius: "30px",
+    fontWeight: "600",
+    fontSize: "15px"
+  },
+  logoutBtn: {
+    background: "#ff4444",
+    color: "white",
+    border: "none",
+    padding: "8px 16px",
+    borderRadius: "6px",
+    fontSize: "14px"
+  }
 };
 
 export default Navbar;

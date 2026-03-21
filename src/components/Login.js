@@ -1,65 +1,65 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
+import api from "../api/axios";
 
 const Login = () => {
-  const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
   const navigate = useNavigate();
 
-  const handleLogin = (e) => {
+  const [form, setForm] = useState({
+    email: "",
+    password: ""
+  });
+
+  const handleChange = (e) =>
+    setForm({ ...form, [e.target.name]: e.target.value });
+
+  const handleLogin = async (e) => {
     e.preventDefault();
 
+    const { email, password } = form;
+
     if (!email || !password) {
-      alert("Please enter email and password");
+      alert("Enter email & password");
       return;
     }
 
-    // 🔐 ROLE LOGIC
-    let role = "user";
-    if (email === "admin@gmail.com") role = "admin";
-    else if (email === "business@gmail.com") role = "business";
+    try {
+      const res = await api.post("/auth/login", { email, password });
+      const user = { ...res.data, loggedIn: true };
 
-    // ✅ SAVE LOGIN STATE
-    localStorage.setItem(
-      "user",
-      JSON.stringify({ email, role, loggedIn: true })
-    );
+      localStorage.setItem("user", JSON.stringify(user));
 
-    // 🚀 REDIRECT
-    if (role === "admin") navigate("/admin");
-    else if (role === "business") navigate("/business");
-    else navigate("/user");
+      const role = user.role || "user";
+      navigate(role === "admin" ? "/admin" : role === "business" ? "/business" : "/user");
+
+    } catch (err) {
+      console.error(err);
+      alert(err.response?.data?.msg || "Login Failed");
+    }
   };
 
   return (
-    <div className="container mt-4" style={{ maxWidth: "400px" }}>
+    <div className="container mt-5" style={{ maxWidth: 400 }}>
       <div className="card p-4 shadow">
         <h3 className="text-center mb-3">Login</h3>
 
         <form onSubmit={handleLogin}>
-          <div className="mb-3">
-            <label>Email</label>
-            <input
-              type="email"
-              className="form-control"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              required
-            />
-          </div>
+          <input
+            name="email"
+            placeholder="Email"
+            className="form-control mb-3"
+            onChange={handleChange}
+          />
 
-          <div className="mb-3">
-            <label>Password</label>
-            <input
-              type="password"
-              className="form-control"
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              required
-            />
-          </div>
+          <input
+            type="password"
+            name="password"
+            placeholder="Password"
+            className="form-control mb-3"
+            onChange={handleChange}
+          />
 
-          <button className="btn btn-primary w-100">Login</button>
+          <button className="btn btn-dark w-100">Login</button>
         </form>
       </div>
     </div>
